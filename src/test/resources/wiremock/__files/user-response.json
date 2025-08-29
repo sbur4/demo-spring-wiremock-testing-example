@@ -1,0 +1,7 @@
+{
+  "id": 1,
+  "name": "Jane Smith",
+  "email": "jane.smith@example.com",
+  "roles": ["USER", "ADMIN"],
+  "createdAt": "2023-01-15T10:30:00Z"
+}

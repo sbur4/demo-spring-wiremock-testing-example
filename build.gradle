@@ -1,0 +1,84 @@
+plugins {
+    id 'java'
+    id 'application'
+    id 'org.springframework.boot' version '3.5.4'
+    id 'io.spring.dependency-management' version '1.1.7'
+}
+
+group = 'org.example'
+version = '1.0-SNAPSHOT'
+
+wrapper {
+    gradleVersion = '8.9'
+    distributionType = Wrapper.DistributionType.BIN
+}
+
+java {
+    sourceCompatibility = JavaVersion.VERSION_17
+    targetCompatibility = JavaVersion.VERSION_17
+}
+
+application {
+    mainClass = 'org.example.SpringBootDemoApplication'
+}
+
+repositories {
+    mavenCentral()
+    mavenLocal()
+    gradlePluginPortal()
+}
+
+
+configurations {
+    compileOnly {
+        extendsFrom annotationProcessor
+    }
+}
+
+//dependencyManagement {
+//    imports {
+//        mavenBom "org.testcontainers:testcontainers-bom:1.21.3"
+//    }
+//}
+
+dependencies {
+    // *** spring ***
+    implementation 'org.springframework.boot:spring-boot-starter-web'
+    implementation 'org.springframework.boot:spring-boot-starter-logging'
+
+    // *** lombok ***
+    compileOnly group: 'org.projectlombok', name: 'lombok', version: '1.18.34'
+    annotationProcessor group: 'org.projectlombok', name: 'lombok', version: '1.18.34'
+
+    // wiremock - IT testing
+//    testImplementation 'org.wiremock:wiremock:4.0.0-beta.15'
+//    testImplementation 'org.wiremock:wiremock-standalone:4.0.0-beta.15'
+    testImplementation 'org.wiremock.integrations:wiremock-spring-boot:3.10.6' // same as wiremock+wiremock-standalone
+    implementation 'org.apache.httpcomponents.client5:httpclient5:5.5'
+    implementation 'com.fasterxml.jackson.core:jackson-databind:2.20.0-rc1'
+    testImplementation 'org.assertj:assertj-core:4.0.0-M1'
+
+    //
+    testImplementation platform('org.junit:junit-bom:6.0.0-RC2')
+    testImplementation 'org.junit.jupiter:junit-jupiter'
+    testImplementation 'org.springframework.boot:spring-boot-starter-test'
+}
+
+test {
+    useJUnitPlatform()
+
+    // Show test results
+    testLogging {
+        events "passed", "skipped", "failed", "standardOut", "standardError"
+        exceptionFormat "full"
+        showExceptions true
+        showCauses true
+        showStackTraces true
+    }
+
+    // Parallel test execution
+    maxParallelForks = Runtime.runtime.availableProcessors()
+
+    // Fail fast on first failure
+    failFast = false
+}
